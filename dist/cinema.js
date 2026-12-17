@@ -9,6 +9,9 @@
  flash.before(fullFrame);
  const iris=el('#iris').getContext('2d'), dust=el('#dust').getContext('2d');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const play=el('.play-camera'),label=el('.play-label');
+ if(new URLSearchParams(location.search).get('motion')==='full')journey.classList.add('zoom-enabled');
+ const reduced=()=>motion.matches&&!journey.classList.contains('zoom-enabled');
  const dial=el('.dial'), panel=el('#quickmenu');
  function setMenu(show){
    panel.hidden=!show;
@@ -104,6 +107,15 @@
  function render(p){
    if(lastP===p)return;
    lastP=p;
+   if(reduced()){
+     const mix=smooth(.06,.96,p);
+     fullFrame.style.opacity=mix;
+     fullFrame.style.transform='none';
+     rig.style.visibility='visible';
+     heading.style.opacity=1-mix;
+     flash.style.opacity=0;
+     p=0;
+   }
    // Overlap translation and zoom to keep forward motion through the turn.
    const approach=1-Math.pow(1-clamp(p/.56),1.65),tilt=smooth(-.028,.51,p);
    const centre=smooth(.34,.775,p), enter=smooth(.397,.977,p);
@@ -119,7 +131,7 @@
    lens.style.transform=angle>0?plane:'none';
    barrel.style.transform='translate3d('+(-164*(1-angle))+'px,'+(18*(1-angle))+'px,0)';
    barrel.style.visibility=angle<.025?'hidden':'visible';
-   heading.style.opacity=1-fade;
+   if(!reduced()) heading.style.opacity=1-fade;
    heading.style.transform='translate(-50%,'+(-50-55*fade)+'%) scale('+(1-.07*fade)+')';
    bg.style.transform='scale('+(1+.09*approach)+')';
    const clarity=smooth(.05,.57,p), exit=smooth(.57,.86,p);
@@ -137,6 +149,7 @@
    const viewportWidth=Math.max(viewWidth,(H+2*Math.abs(y+offset*scale-H/2))*1672/941+2);
    const width=Math.min(circleWidth,viewportWidth/scale);
    photo.style.transform='translate3d(-50%,calc(-50% + '+offset+'px),0) scale('+(width/1030)+')';
+   if(reduced())return;
    fullFrame.style.opacity=smooth(.91,.96,p);
    fullFrame.style.transform='scale('+push+')';
    rig.style.visibility=p>=.96?'hidden':'visible';
@@ -147,38 +160,84 @@
  // Keep the browser in charge of scrolling. Only the camera follows with a
  // short, frame-rate-independent lag that shrinks for fast swipes and jumps.
  let frame=0,onscreen=true,lastTime=0,prevDust=-Infinity,position=null,target=0;
+ let playback=null,offset=0;
  function sample(){
-   target=motion.matches?0:clamp(window.scrollY/travel);
+   // Both document scrolling and ancestor scrolling move the track relative to its sticky scene.
+   offset=screen.getBoundingClientRect().top-journey.getBoundingClientRect().top;
+   target=clamp(offset/travel);
+ }
+ function stop(){
+   playback=null;
+   label.textContent='Play camera zoom';
+   play.firstElementChild.textContent='▶';
+ }
+ function playZoom(){
+   if(playback){stop();return}
+   journey.classList.add('zoom-enabled');
+   measure();sample();
+   playback={start:performance.now(),from:target,to:target>.5?0:1};
+   label.textContent='Pause zoom';
+   play.firstElementChild.textContent='Ⅱ';
+   schedule();
  }
  function paint(ms){
    frame=0;
    if(document.hidden||!onscreen)return;
+   sample();
+   if(playback){
+     const t=clamp((ms-playback.start)/3200);
+     const progress=lerp(playback.from,playback.to,smooth(0,1,t));
+     const y=window.scrollY+progress*travel-offset;
+     window.scrollTo({top:y,behavior:'instant'});
+     target=position=progress;
+     if(t===1)stop();
+   }
    const dt=lastTime?Math.min(64,Math.max(1,ms-lastTime)):16;
    lastTime=ms;
-   if(position===null||motion.matches)position=target;
+   if(position===null||reduced())position=target;
    const difference=target-position, distance=Math.abs(difference);
    const tau=92-56*smooth(.035,.32,distance);
    position+=difference*(-Math.expm1(-dt/tau));
    if(Math.abs(target-position)*travel<.35)position=target;
-   if(!motion.matches&&window.scrollY>travel+H*.18)position=1;
    render(position);
+   if(!playback){
+     const next=position>.5&&!reduced()?'Reverse zoom':'Play camera zoom';
+     if(label.textContent!==next)label.textContent=next;
+   }
    const moving=position!==target;
-   const sparkle=!motion.matches&&position<.63;
+   const sparkle=!reduced()&&position<.63;
    if(sparkle&&ms-prevDust>=(moving?80:41)){
      dustFrame(ms/1000,position);prevDust=ms;
    }
-   if(moving||sparkle)schedule();
+   if(moving||sparkle||playback)schedule();
    else lastTime=0;
  }
  function schedule(){if(!frame&&onscreen&&!document.hidden)frame=requestAnimationFrame(paint)}
  function refresh(){measure();sample();schedule()}
- new IntersectionObserver(([e])=>{
+ play.hidden=false;
+ play.addEventListener('click',playZoom);
+ for(const event of ['wheel','touchmove','keydown']){
+   window.addEventListener(event,e=>{
+     if(e.target===play && (e.key==='Enter'||e.key===' '))return;
+     if(playback)stop();
+   },{passive:true});
+ }
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
    onscreen=e.isIntersecting;
    if(onscreen){sample();position=target;schedule()}
+   else if(playback)stop();
  }).observe(journey);
- new ResizeObserver(refresh).observe(screen);
- motion.addEventListener('change',refresh);
- addEventListener('scroll',()=>{sample();schedule()},{passive:true});
- document.addEventListener('visibilitychange',()=>{sample();schedule()});
+ if('ResizeObserver' in window)new ResizeObserver(refresh).observe(screen);
+ addEventListener('resize',refresh);
+ function preferenceChanged(){stop();journey.classList.remove('zoom-enabled');refresh()}
+ if(motion.addEventListener)motion.addEventListener('change',preferenceChanged);
+ else motion.addListener(preferenceChanged);
+ document.addEventListener('scroll',()=>{
+   if(!panel.hidden)setMenu(false);
+   schedule();
+ },{passive:true,capture:true});
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',refresh);
  measure();sample();paint(0);
 })();

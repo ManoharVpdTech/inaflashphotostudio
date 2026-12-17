@@ -1,6 +1,6 @@
 /* Opening scene. Native scrolling drives the position of the lens. */
-.journey{height:340svh;background:#05180e;position:relative;isolation:isolate}
-.cinema{position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden;background:#04170d;isolation:isolate}
+.journey{height:340vh;height:340svh;background:#05180e;position:relative;isolation:isolate}
+.cinema{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#04170d;isolation:isolate}
 .cinema .night,#dust,.glint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .night{object-fit:fill;will-change:transform}
 .memory,.barrel{will-change:transform}
@@ -39,5 +39,12 @@
 .jump:focus{position:absolute;z-index:10;left:16px;top:18px;background:var(--paper);padding:10px 14px}
 @media(max-aspect-ratio:6/5){.promise{width:76vw;top:37%}.night{object-fit:cover;object-position:64% 50%}}
 @media(max-aspect-ratio:4/5){.promise{width:min(88vw,69svh);top:35%}.promise .wideType{display:none}.promise .tallType{display:block}.journey{height:300svh}}
-@media(prefers-reduced-motion:reduce){.journey{height:100svh}.cinema{height:100svh;position:relative}#dust{display:none}}
 
+.play-camera[hidden]{display:none}
+.play-camera{position:absolute;bottom:max(5%,24px);left:4.2%;z-index:6;gap:.7em;min-height:44px;padding:.75em 1.2em;border:1px solid #fcf7e86b;border-radius:40px;background:#051b13cb;color:#fcf7e8;font:500 14px/1.25 Arial,sans-serif}
+.play-camera span:first-child{font-size:11px;color:#f2ce89}
+.play-camera:hover,.play-camera:focus-visible{background:#153e2f}
+@media(prefers-reduced-motion:reduce){
+ .journey:not(.zoom-enabled){height:175vh;height:175svh}
+ .journey:not(.zoom-enabled) #dust{display:none}
+}
