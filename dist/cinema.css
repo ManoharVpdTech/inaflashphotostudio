@@ -1,0 +1,43 @@
+/* Opening scene. Native scrolling drives the position of the lens. */
+.journey{height:340svh;background:#05180e;position:relative;isolation:isolate}
+.cinema{position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden;background:#04170d;isolation:isolate}
+.cinema .night,#dust,.glint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.night{object-fit:fill;will-change:transform}
+.memory,.barrel{will-change:transform}
+.full-frame,.glint{will-change:opacity}
+.promise{position:absolute;top:39.8%;width:min(58.6vw,108svh);left:50%;transform:translate(-50%,-50%);color:#fcf7e8;pointer-events:none}
+.promise span,.jump:not(:focus){clip-path:inset(50%);position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.promise svg{display:block;width:100%;height:auto;fill:currentColor;fill-rule:evenodd;stroke:none}
+.promise .tallType{display:none}
+.rig,.slr,.lens-group,.barrel,.optic{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.rig{left:79%;top:84%;transform:scale(.45);will-change:transform}
+.bodyplate,.rim{display:block;position:absolute;left:-766px;top:-586px;width:1536px;height:1024px;max-width:none}
+.bodyplate{transform-origin:766px 586px;will-change:transform}
+.lens-group{will-change:transform}
+.barrel canvas{position:absolute;top:-411px;left:0}
+.rim{clip-path:circle(412px at 766px 586px);background:center/100% 100% no-repeat}
+.portal,.glass,#iris{position:absolute;width:550px;height:550px;left:-275px;top:-275px;border-radius:50%;overflow:hidden}
+.portal{background:#040b07}
+.promise{margin:0}
+.full-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.memory{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1030px;height:auto;max-width:none;display:block}
+#iris{visibility:hidden}
+.glass,#iris{left:0;top:0;pointer-events:none}
+.glass{background:radial-gradient(ellipse at 49% 47%,#0000 41%,#011a1473 75%,#000 91%),radial-gradient(ellipse at 16% 20%,#68ffcb88,transparent 21%),radial-gradient(ellipse at 81% 85%,#ffe9a1a8,transparent 14%);box-shadow:inset 0 0 40px 10px #040906}
+.glint{background:#ffefd4;opacity:0}
+.navigation{position:absolute;inset:4.1% 0 auto;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:8}
+.navigation>*{pointer-events:auto}
+.dial{display:flex;flex-direction:column;gap:15%;height:clamp(48px, min(5.15vw,9svh),92px);aspect-ratio:1;border-radius:50%;background:linear-gradient(115deg,#9da78499,#c9d2b98c);box-shadow:inset 0 0 2px 1px #faffd882,inset 0 0 13px 4px #dce9ad2b;transition:background .4s}
+.dial span{width:47%;height:4.3%;background:#0a3527;border-radius:3px;transition:transform .32s ease}
+.dial:hover,.dial[aria-expanded=true]{background:#dae3c8e6}
+.dial[aria-expanded=true] span:first-child{transform:translateY(225%) rotate(45deg)}
+.dial[aria-expanded=true] span:last-child{transform:translateY(-225%) rotate(-45deg)}
+#quickmenu{width:min(370px,90vw);max-height:68svh;overflow:auto;padding:16px 32px;margin-top:15px;border:1px solid #f3f2cc38;background:#061d14ee;color:var(--paper);border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 12px 50px #00110855;animation:open .24s ease-out}
+#quickmenu>*{display:flex;width:100%;font:1.6rem/1.2 var(--serif);padding:15px 0;letter-spacing:-.025em}
+#quickmenu>*+*{border-top:1px solid #c3c4a338}
+#quickmenu>*:hover{color:#f6cc8f}
+.jump:focus{position:absolute;z-index:10;left:16px;top:18px;background:var(--paper);padding:10px 14px}
+@media(max-aspect-ratio:6/5){.promise{width:76vw;top:37%}.night{object-fit:cover;object-position:64% 50%}}
+@media(max-aspect-ratio:4/5){.promise{width:min(88vw,69svh);top:35%}.promise .wideType{display:none}.promise .tallType{display:block}.journey{height:300svh}}
+@media(prefers-reduced-motion:reduce){.journey{height:100svh}.cinema{height:100svh;position:relative}#dust{display:none}}
+
