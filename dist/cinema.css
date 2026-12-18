@@ -25,18 +25,7 @@
 .glass,#iris{left:0;top:0;pointer-events:none}
 .glass{background:radial-gradient(ellipse at 49% 47%,#0000 41%,#011a1473 75%,#000 91%),radial-gradient(ellipse at 16% 20%,#68ffcb88,transparent 21%),radial-gradient(ellipse at 81% 85%,#ffe9a1a8,transparent 14%);box-shadow:inset 0 0 40px 10px #040906}
 .glint{background:#ffefd4;opacity:0}
-.navigation{position:absolute;inset:4.1% 0 auto;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:8}
-.navigation>*{pointer-events:auto}
-.dial{display:flex;flex-direction:column;gap:15%;height:clamp(48px, min(5.15vw,9svh),92px);aspect-ratio:1;border-radius:50%;background:linear-gradient(115deg,#9da78499,#c9d2b98c);box-shadow:inset 0 0 2px 1px #faffd882,inset 0 0 13px 4px #dce9ad2b;transition:background .4s}
-.dial span{width:47%;height:4.3%;background:#0a3527;border-radius:3px;transition:transform .32s ease}
-.dial:hover,.dial[aria-expanded=true]{background:#dae3c8e6}
-.dial[aria-expanded=true] span:first-child{transform:translateY(225%) rotate(45deg)}
-.dial[aria-expanded=true] span:last-child{transform:translateY(-225%) rotate(-45deg)}
-#quickmenu{width:min(370px,90vw);max-height:68svh;overflow:auto;padding:16px 32px;margin-top:15px;border:1px solid #f3f2cc38;background:#061d14ee;color:var(--paper);border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 12px 50px #00110855;animation:open .24s ease-out}
-#quickmenu>*{display:flex;width:100%;font:1.6rem/1.2 var(--serif);padding:15px 0;letter-spacing:-.025em}
-#quickmenu>*+*{border-top:1px solid #c3c4a338}
-#quickmenu>*:hover{color:#f6cc8f}
-.jump:focus{position:absolute;z-index:10;left:16px;top:18px;background:var(--paper);padding:10px 14px}
+.jump:focus{position:absolute;z-index:10;top:18px;background:var(--paper);padding:10px 14px}
 @media(max-aspect-ratio:6/5){.promise{width:76vw;top:37%}.night{object-fit:cover;object-position:64% 50%}}
 @media(max-aspect-ratio:4/5){.promise{width:min(88vw,69svh);top:35%}.promise .wideType{display:none}.promise .tallType{display:block}.journey{height:300svh}}
 

@@ -1,0 +1,311 @@
+#work {
+  --print:#153a2d;
+  --rule:#264e3b46;
+  --pencil:#c34e39;
+  position:relative; overflow:clip; isolation:isolate;
+  padding:5.6vw 18.5vw;
+  background:linear-gradient(112deg,#eee6d5,transparent 29% 68%,#efe5d3),#faf5e9;
+  color:var(--print);
+  font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;
+}
+#work::before {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.092;
+  mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='158' height='158'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+.album {position:absolute;inset:0;pointer-events:none;user-select:none}
+.snapshot {
+  --size:16vw;
+  position:absolute;width:var(--size);aspect-ratio: .81;
+  padding:calc(var(--size)*.042);padding-bottom:calc(var(--size)*.137);
+  background:linear-gradient(130deg,#fffef9,#f7f5ed);
+  box-shadow:0 1px 3px #3d2c1729,0 .48vw 1.2vw -.45vw #4733215c,0 1.8vw 2.5vw -1.4vw #55361550;
+  transform:rotate(var(--tilt));transition:transform .6s var(--ease),box-shadow .6s;
+}
+.snapshot img {width:100%;height:100%;object-fit:cover;display:block}
+.album-wedding {left:.15%;top:8%;--tilt:-11deg}
+.album-baby {right:0;top:13%;--tilt:10deg;--size:15vw}
+.album-party {left:-1.5%;bottom:7%;--tilt:8deg;--size:17vw}
+.album-sunset {right:-.7%;bottom:8%;--tilt:-9deg;--size:16.4vw}
+.album-sunset img {object-position:center 70%}
+.snapshot.lifted {
+  z-index:1;transform:translateY(-.55vw) rotate(calc(var(--tilt)*.45)) scale(1.06);
+  box-shadow:0 1px 3px #3d2c1729,0 1.2vw 2vw -.6vw #47332162,0 2.8vw 3.5vw -1.4vw #55361550;
+}
+/* Translucent strips with torn ends across two prints. */
+.album-wedding::after,.album-sunset::after {
+  content:"";position:absolute;left:24%;width:52%;height:10%;top:-4%;
+  background:repeating-linear-gradient(0deg,#f5deb149 0 1px,#ead4a544 1px 3px),#e2c790ad;
+  clip-path:polygon(0 0,100% 0,98% 17%,100% 36%,98% 54%,100% 71%,98% 87%,100% 100%,0 100%,2% 74%,0 54%,2% 38%,0 17%);
+  transform:rotate(-5deg);
+}
+.album-sunset::after {transform:rotate(14deg)}
+.album svg {position:absolute;height:auto;stroke:var(--pencil);stroke-width:4;overflow:visible}
+.ink-heart {width:32%;right:0;bottom:-6%;transform:rotate(20deg)}
+.ink-rays {width:25%;top:-10%;left:-17%}
+#work-title {
+  position:absolute;top:50%;left:9%;transform:translate(-50%,-50%) rotate(-8deg);
+  font-family:inherit;font-size:1.95vw;line-height:1;font-weight:900;
+  letter-spacing:-.06em;
+}
+#work-title svg{position:absolute;width:160%;height:auto;left:-30%;top:50%;transform:translateY(-50%);stroke:var(--pencil);stroke-width:3}
+.work-list {counter-reset:frame;min-width:0;border-bottom:1px solid var(--rule)}
+.work-row {
+  width:100%;min-height:7.2vw;border-top:1px solid var(--rule);position:relative;
+  padding-block:.45vw;color:var(--print);text-align:center;counter-increment:frame;
+  display:flex; cursor:pointer; text-transform:uppercase;
+  font-size:5.64vw;font-weight:900;line-height:.98;letter-spacing:-.064em;
+}
+.work-row::before,.work-row::after {position:absolute;letter-spacing:0;transition:color .3s,transform .35s var(--ease)}
+.work-row::before {content:counter(frame,decimal-leading-zero);left:.12em;font:500 clamp(11px,1vw,22px)/1 Georgia,serif;font-variant-numeric:lining-nums}
+.work-row::after {content:"";right:.12em;width:.26em;height:.26em;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21 21 3M4 3H21V20' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.work-row.is-previewing::after {transform:translate(.04em,-.04em);color:var(--pencil)}
+.work-row.is-previewing::before {color:var(--pencil)}
+.work-row:focus-visible{outline-offset:-3px}
+.work-type {letter-spacing:-.054em;position:relative;flex:none;display:block;width:max-content;white-space:nowrap;pointer-events:none}
+.work-name {
+  display:block; position:relative; padding-inline:.07em .125em; margin-inline:-.07em;
+  background:white; color:black; mix-blend-mode:screen;
+}
+/* Mask the photos into the lettering while letting the paper grain show through. */
+.work-mask {position:relative;display:block;background:white;mix-blend-mode:multiply}
+.work-mask::before {content:"";position:absolute;inset:.035em 0;background:var(--print)}
+.work-media {
+  position:absolute;inset:.045em 0 .035em;overflow:hidden;opacity:0;
+  transition:opacity .34s cubic-bezier(.22,1,.36,1);background:#4b3424;
+}
+.work-media img{position:absolute;top:0;left:-6%;width:112%;height:100%;object-fit:cover;filter:saturate(1.23) brightness(.79)}
+.work-media img{opacity:0;transition:opacity .48s}
+.work-media img.current{opacity:1}
+[data-work=candid] .work-media img{transition:none}
+.work-media::after {content:"";position:absolute;inset:0;background:white;opacity:0}
+.is-previewing .work-media {opacity:1}
+.is-previewing .work-media.exposing::after{animation:expose .26s ease-out}
+@keyframes expose {from{opacity:.68}to{opacity:0}}
+.work-finder {
+  position:absolute; inset:.035em -.32em .025em;
+  transform:scale(1.12); opacity:0;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .22s;
+}
+.work-finder i {position:absolute;width:.31em;height:.25em;border:.078em solid currentColor}
+.work-finder i:nth-child(1){top:0;left:0;border-width:.078em 0 0 .078em;border-top-left-radius:.155em}
+.work-finder i:nth-child(2){top:0;right:0;border-width:.078em .078em 0 0;border-top-right-radius:.155em}
+.work-finder i:nth-child(3){bottom:0;left:0;border-width:0 0 .078em .078em;border-bottom-left-radius:.155em}
+.work-finder i:nth-child(4){bottom:0;right:0;border-width:0 .078em .078em 0;border-bottom-right-radius:.155em}
+.is-previewing .work-finder{opacity:1;transform:scale(1)}
+.reaction{
+  display:grid;place-items:center;position:absolute;z-index:1;
+  font-size:clamp(23px,2.9vw,76px);width:1em;height:1em;
+  left:var(--x);top:var(--y);border-radius:50%;background:var(--tint);
+  border:.055em solid white;color:white;box-shadow:0 .06em .12em #0002;
+  transform:translate(-50%,-50%) scale(.1);opacity:0;
+  transition:transform .2s,opacity .15s;
+}
+.reaction svg{width:58%;height:58%;fill:currentColor;stroke:none}
+.is-previewing .reaction{
+  opacity:1;transform:translate(-50%,-50%) rotate(var(--angle)) scale(1);
+  transition:transform .48s cubic-bezier(.23,1.65,.47,1) var(--wait),opacity .18s var(--wait);
+}
+@media(max-width:760px) {
+  #work{--album-top:max(0px,calc(65px - 9vw));padding:calc(46vw + var(--album-top)) 5vw 12vw}
+  .album{height:46vw;top:var(--album-top)}
+  .snapshot{--size:24vw}
+  .album-wedding{left:6%;top:22%;z-index:1}
+  .album-baby{right:6%;top:20%;z-index:1}
+  .album-party,.album-sunset{display:none}
+  #work-title{top:calc(23vw + var(--album-top));left:50%;font-size:5.7vw}
+  .ink-rays{top:-14%;left:-7%}
+  .work-row{font-size:10.6vw;line-height:.94;min-height:21vw;padding-block:3.35vw}
+  .work-row::after{width:.34em;height:.34em}
+  .work-name>span{display:block}
+  .work-finder{inset:-.05em -.25em}
+  .reaction{font-size:5.75vw}
+}
+@media(prefers-reduced-motion:reduce){
+  #work:not(.work-motion) *{animation:none!important;transition:none!important}
+}
+
+/* The stage follows the measured title width, including the two-line phone layout. */
+.work-effect {
+  position:absolute; inset:0; pointer-events:none; z-index:2;
+  opacity:0; visibility:hidden; transition:opacity .16s,visibility 0s .16s;
+}
+.is-previewing .work-effect{visibility:visible;opacity:1;transition:opacity .17s}
+.work-effect .cutout {
+  position:absolute; height:auto; width:.56em; overflow:visible;
+  stroke:none; filter:drop-shadow(0 .027em .025em #29110426);
+}
+.work-row.is-previewing .work-effect{z-index:3}
+.work-effect .spark{width:.3em;opacity:0}
+.spark-0{right:1%;top:-4%;--wait:.03s}
+.spark-1{right:-3%;top:37%;--wait:.29s}
+.spark-2{right:3%;bottom:-6%;--wait:.53s}
+.is-previewing .spark{animation:work-glint 1.55s var(--wait) ease-in-out infinite}
+@keyframes work-glint{
+  0%,85%,100%{opacity:0;transform:rotate(-35deg) scale(.14)}
+  30%,47%{opacity:1;transform:rotate(36deg) scale(1.13)}
+}
+/* Rings meet and interlock as petals drift through the frame. */
+.work-effect .rings{width:1.12em;left:-.61em;top:-.2em;transform:rotate(-14deg)}
+.band{transform-box:fill-box;transform-origin:center}
+.band-left{--from:-80%;--twist:-70deg}
+.band-right{--from:80%;--twist:70deg}
+.is-previewing .band{animation:work-band .68s cubic-bezier(.21,.92,.23,1.24) both}
+@keyframes work-band{
+  from{opacity:0;transform:translateX(var(--from)) rotate(var(--twist)) scale(.55)}
+  55%{opacity:1}to{transform:none}
+}
+.is-previewing .join{animation:work-join .57s both}
+@keyframes work-join{0%,73%{opacity:0}100%{opacity:1}}
+.petal{position:absolute;left:var(--x);top:-.23em;width:.17em;height:.11em;background:var(--pink);border-radius:80% 15% 86% 15%;opacity:0}
+.is-previewing .petal{animation:work-petals 2.35s var(--d) linear infinite}
+@keyframes work-petals{
+  0%{opacity:0;transform:rotate(20deg)}
+  16%{opacity:1}
+  50%{transform:translate(calc(var(--drift) * .4),.63em) rotate(136deg) scaleX(.55)}
+  80%{opacity:.97}
+  100%{opacity:0;transform:translate(var(--drift),1.48em) rotate(245deg)}
+}
+/* Autofocus, quick shutter, then a different exposure. */
+.work-finder{display:block}
+.focus-lock{
+  position:absolute;left:50%;top:50%;width:.66em;height:.57em;
+  border:.033em solid #46ed8a;border-radius:.06em;
+  box-shadow:0 0 0 1px #0002,inset 0 0 0 1px #0002;
+  opacity:0;
+}
+.focus-lock:before,.focus-lock:after{content:"";position:absolute;background:#46ed8a;inset:48% 34%}
+.focus-lock:after{inset:30% 48%}
+[data-work=candid].is-previewing .focus-lock{animation:work-focus 1.42s ease-in-out infinite}
+@keyframes work-focus{
+  0%{opacity:0;transform:translate(-100%,-55%) scale(1.8)}
+  21%,40%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  51%,100%{opacity:0;transform:translate(-50%,-50%) scale(.94)}
+}
+[data-work=candid].is-previewing .work-media{animation:work-shutter 1.42s both infinite}
+@keyframes work-shutter{
+  0%,91%{clip-path:inset(0)}
+  97%,100%{clip-path:inset(50% 0)}
+}
+[data-work=candid].is-previewing .current{animation:work-snap .4s var(--ease) both}
+@keyframes work-snap{from{transform:scale(1.09);filter:blur(.045em)}to{transform:none}}
+/* A trail of newborn footprints and a double heartbeat. */
+.work-effect .step{width:.23em;top:88%;left:calc(25% + var(--i) * 7%);opacity:0}
+.step-0{--i:0}.step-1{--i:1}.step-2{--i:2}.step-3{--i:3}
+.step-4{--i:4}.step-5{--i:5}.step-6{--i:6}.step-7{--i:7}
+.step:nth-child(even){top:71%}
+.is-previewing .step{animation:work-walk 2.7s calc(var(--i) * .185s) infinite}
+@keyframes work-walk{
+  0%{opacity:0;transform:rotate(71deg) scale(1.65)}
+  6%,27%{opacity:1;transform:rotate(76deg) scale(1)}
+  58%,100%{opacity:0;transform:rotate(80deg) scale(.8)}
+}
+.work-effect .pulse-heart{top:-.17em;right:2%;width:.61em}
+.is-previewing .pulse-heart{animation:work-beat 1.3s infinite}
+@keyframes work-beat{
+  0%,34%,100%{transform:rotate(13deg) scale(.86)}
+  9%{transform:rotate(13deg) scale(1.12)}
+  18%{transform:rotate(13deg) scale(.91)}
+  26%{transform:rotate(13deg) scale(1.04)}
+}
+[data-work=maternity].is-previewing .current{animation:work-breathe 3s ease-out both}
+@keyframes work-breathe{from{transform:scale(1.12)}to{transform:scale(1.01)}}
+/* Balloon strings move with their balloons. Two confetti bursts flank the title. */
+.work-effect .balloon{width:.54em;top:1%;transform-origin:50% 90%}
+.balloon-0{left:-.53em;--r:-14deg;--delay:0s}
+.work-effect .balloon-1{left:-.24em;top:17%;width:.45em;--r:15deg;--delay:.12s}
+.balloon-2{right:-.46em;--r:14deg;--delay:.06s}
+.is-previewing .balloon{animation:work-rise .52s var(--delay) var(--ease) both,work-float 2.1s calc(.52s + var(--delay)) ease-in-out infinite}
+@keyframes work-rise{
+  from{opacity:0;transform:translateY(.85em) rotate(0) scale(.7)}
+  to{opacity:1;transform:rotate(var(--r))}
+}
+@keyframes work-float{
+  0%,100%{transform:rotate(var(--r))}
+  50%{transform:translateY(-.12em) rotate(calc(var(--r) + 9deg))}
+}
+.party-bit{position:absolute;left:var(--x);top:55%;width:.052em;height:.105em;background:var(--tone);opacity:0;border-radius:2px}
+.is-previewing .party-bit{animation:work-pop 1.85s var(--t) infinite}
+@keyframes work-pop{
+  0%{opacity:0;transform:scale(.2)}
+  7%{opacity:1}
+  38%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(240deg)}
+  75%,100%{opacity:0;transform:translate(calc(var(--dx) * 1.18),.62em) rotate(510deg)}
+}
+/* A wooden cradle swings around its rocker. Stars pulse around a crescent. */
+.work-effect .bassinet{width:.97em;left:-.52em;bottom:-.03em;transform-origin:50% 93%}
+.work-effect .sleep-moon{right:-.38em;top:-.08em;width:.69em}
+.is-previewing .bassinet{animation:work-rock 2.05s ease-in-out infinite}
+@keyframes work-rock{
+  0%,100%{transform:translateX(-.065em) rotate(-13deg)}
+  50%{transform:translateX(.065em) rotate(13deg)}
+}
+.is-previewing .sleep-moon{animation:work-moon 2.9s ease-in-out infinite}
+@keyframes work-moon{50%{transform:translateY(.12em) rotate(17deg)}}
+[data-work=cradle] .spark-0{right:-.46em;top:-.13em}
+[data-work=cradle] .spark-1{right:.37em;top:0;width:.18em}
+[data-work=cradle] .spark-2{right:-.52em;bottom:0;width:.22em}
+/* Instant prints slide out from the lettering and develop. */
+.instant{
+  position:absolute;display:block;width:.89em;height:1.04em;top:50%;padding:.045em .045em .16em;
+  background:white;box-shadow:0 .03em .09em #1610063b,0 0 0 1px #14100711;
+  transform:translateY(-50%) rotate(var(--tilt));
+}
+.instant img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.print-0{left:-.64em;--tilt:-12deg;--dx:.9em;--wait:0s}
+.print-1{right:-.64em;--tilt:11deg;--dx:-.9em;--wait:.16s}
+.is-previewing .instant{animation:work-print .64s var(--wait) cubic-bezier(.2,.85,.21,1.16) both}
+.is-previewing .instant img{animation:work-develop .92s var(--wait) both}
+@keyframes work-print{from{opacity:0;transform:translate(var(--dx),-32%) scale(.54) rotate(0)}}
+@keyframes work-develop{from{filter:grayscale(1) brightness(1.65);opacity:.2}to{filter:none;opacity:1}}
+.work-effect .love{width:.35em;right:-.66em;bottom:-.06em}
+.is-previewing .love{animation:work-beat 1.6s .42s infinite}
+/* Reels uses an actual muted film layer behind the letterforms. */
+.work-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;opacity:0;transition:opacity .25s}
+.film-playing .work-media video{opacity:1}
+.rec-light,.rec-clock{
+  position:absolute;top:0;display:flex;gap:.42em;align-items:center;
+  padding:.26em .52em;background:white;border-radius:.35em;
+  font:800 clamp(11px,1.05vw,24px)/1.12 Arial,sans-serif;letter-spacing:.045em;
+}
+.rec-light{left:0;color:#eb243a}
+.rec-light:before{content:"";background:currentColor;width:.72em;height:.72em;border-radius:50%}
+.is-previewing .rec-light:before{animation:work-blink 1.05s infinite}
+.rec-clock{right:0;letter-spacing:0;color:#091912;font-family:monospace;font-variant-numeric:tabular-nums}
+@keyframes work-blink{0%,48%,100%{opacity:1}60%,83%{opacity:.18}}
+@media(max-width:760px){
+  .work-effect .rings{left:-.19em;top:-.24em;width:.96em}
+  .work-effect .bassinet{width:.92em;left:-.16em;top:.08em}
+  .work-effect .sleep-moon{right:-.07em;top:.05em}
+  [data-work=cradle] .spark-0{right:-.13em}
+  [data-work=cradle] .spark-2{right:.38em;bottom:55%}
+  .work-effect .step{left:calc(14% + var(--i) * 10%);top:90%}
+  .work-effect .step:nth-child(even){top:81%}
+  .work-effect .pulse-heart{right:1%;top:-.25em}
+  .work-effect .balloon{width:.44em}
+  .balloon-0{left:-.32em}
+  .work-effect .balloon-1{left:-.18em;top:22%;width:.36em}
+  .balloon-2{right:-.31em}
+  .print-0{left:-.56em}.print-1{right:-.56em}
+  .instant{top:29%}
+  .work-effect .love{right:-.49em;bottom:38%}
+  .rec-light,.rec-clock{top:-.9em;font-size:10px}
+  .rec-light{left:-3%}.rec-clock{right:-3%}
+}
+@media(prefers-reduced-motion:reduce){
+  #work:not(.work-motion) .work-effect{display:none}
+  #work:not(.work-motion) .work-media::after{animation:none!important}
+}
+
+.work-motion-option {display:none}
+@media(prefers-reduced-motion:reduce){
+  .work-motion-option{
+    display:inline-flex;position:absolute;top:12px;right:3.6vw;
+    padding:7px 12px;z-index:3;border-radius:20px;font:600 12px/1.3 Arial,sans-serif;
+    color:#fff8ed;background:var(--print);letter-spacing:0;text-transform:none
+  }
+}
+@media(max-width:520px){
+  .work-motion-option{font-size:11px;top:5px;padding:7px 9px;right:4vw}
+}

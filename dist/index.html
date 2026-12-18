@@ -7,11 +7,16 @@
 <title>In a Flash Photo Studio — Wedding & Family Photography, Hyderabad</title>
 <meta name="description" content="Weddings, receptions, birthdays, baby showers and cradle ceremonies photographed in Hyderabad by In a Flash Photo Studio. Browse the gallery and enquire about your date.">
 <link rel="preload" as="image" href="lens/camera.webp">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="cinema.css?v=2">
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="cinema.css?v=3">
+<link rel="stylesheet" href="navigation.css?v=8">
+<link rel="stylesheet" href="work.css?v=4">
+<link rel="stylesheet" href="about.css">
 <link rel="icon" href="flash.svg">
-<script src="studio.js" defer></script>
-<script src="cinema.js?v=2" defer></script>
+<script src="studio.js?v=8" defer></script>
+<script src="work.js?v=4" defer></script>
+<script src="cinema.js?v=4" defer></script>
+<script src="about.js?v=3" defer></script>
 <style>
 #opening{position:fixed;inset:0;margin:0;width:100%;height:100%;overflow:hidden;background:#f5f1eb;animation:none;opacity:1;transition:opacity .46s ease-in-out}
 #opening::backdrop{background:transparent;backdrop-filter:none}
@@ -84,11 +89,26 @@
 <symbol id="grid" viewBox="0 0 20 20"><path d="M2 2h6v6H2zm10 0h6v6h-6zM2 12h6v6H2zm10 0h6v6h-6z"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
 </svg>
+<button type="button" class="menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+ <span></span><span></span><span></span>
+</button>
+<dialog id="site-menu" aria-label="Site menu">
+ <button type="button" class="menu-close" aria-label="Close menu" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+ <a class="studio-logo" href="#home" aria-label="In a Flash Photo Studio home"></a>
+ <nav aria-label="Main">
+  <a href="#home"><span><b aria-hidden="true">(01)</b> Home</span></a>
+  <a href="#work"><span><b aria-hidden="true">(02)</b> Work</span></a>
+  <a href="#studio"><span><b aria-hidden="true">(03)</b> About</span></a>
+  <a href="#services"><span><b aria-hidden="true">(04)</b> Services</span></a>
+  <button type="button" aria-haspopup="dialog" aria-controls="booking"><span><b aria-hidden="true">(05)</b> Contact</span></button>
+ </nav>
+</dialog>
 <main>
 <section class="journey" id="home" aria-label="In a Flash Photo Studio, Hyderabad">
 <div class="cinema">
 <img class="night" alt="" src="lens/bg.jpg" fetchpriority="high">
 <canvas id="dust" aria-hidden="true"></canvas>
+<a class="studio-logo" href="#home" aria-label="In a Flash Photo Studio home"></a>
 <h1 class="promise"><span>We capture your special moments.</span><svg class="wideType" aria-hidden="true" viewBox="0 -3 1389 264"><g transform="translate(0 0)"><path transform="translate(0)" d="M0 0H41V1C31 1 29 4 32 13L60 84 73 49 59 12Q55 1 46 1V0H87V1C76 1 74 4 77 12L104 84 130 14C133 5 131 1 119 1V0H145V1Q136 1 132 14L99 102H97L74 52 55 102H53L17 13Q12 1 0 1Z"/><path transform="translate(143)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(266)" d="M88 0H89L90 34H89Q82 0 55 0C30 0 21 26 21 50S31 100 55 100Q82 100 91 64H92L90 101H89Q86 93 79 96Q66 102 54 102C25 102 2 80 2 50S27 -2 54 -2Q67 -2 79 4Q84 6 88 0Z"/><path transform="translate(364)" d="M0 100V99Q10 99 17 82L54 -2H56L95 88Q100 99 109 99V100H65V99C80 99 79 94 75 85L67 66H26L18 85Q12 99 29 99V100ZM27 64H66L47 18Z"/><path transform="translate(470)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H43C72 0 82 13 82 27S72 55 43 55H28V88Q28 99 43 99V100ZM28 2V53H41C58 53 64 44 64 27S57 2 41 2Z"/><path transform="translate(556)" d="M3 0H88L90 30H89Q86 2 63 2H54V88Q54 99 68 99V100H23V99Q37 99 37 88V2H28Q5 2 2 30H1Z"/><path transform="translate(650)" d="M0 0H41V1Q28 1 28 12V64Q28 97 55 97Q87 97 87 62V17Q87 1 72 1V0H102V1Q89 1 89 17V62Q89 102 51 102Q11 102 11 66V12Q11 1 0 1Z"/><path transform="translate(753)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H45C70 0 81 10 81 25Q81 46 52 50L83 89Q91 99 99 99V100H73L35 51H28V88Q28 99 41 99V100ZM28 2V49H40Q63 49 63 25Q63 2 41 2Z"/><path transform="translate(851)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(974)" d="M-1 0H44V1Q28 1 35 14L57 52 80 14Q87 1 72 1V0H101V1Q92 1 83 13L57 56V88Q57 99 71 99V100H27V99Q41 99 41 88V59L13 12Q8 1 -1 1Z"/><path transform="translate(1077)" d="M54 -2A52 52 0 1 1 53.99 -2ZM54 0C32 0 21 22 21 50S32 100 54 100S87 78 87 50S76 0 54 0Z"/><path transform="translate(1188)" d="M0 0H41V1Q28 1 28 12V64Q28 97 55 97Q87 97 87 62V17Q87 1 72 1V0H102V1Q89 1 89 17V62Q89 102 51 102Q11 102 11 66V12Q11 1 0 1Z"/><path transform="translate(1291)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H45C70 0 81 10 81 25Q81 46 52 50L83 89Q91 99 99 99V100H73L35 51H28V88Q28 99 41 99V100ZM28 2V49H40Q63 49 63 25Q63 2 41 2Z"/></g><g transform="translate(12.5 158)"><path transform="translate(0)" d="M68 0H69L70 31H69C65 10 53 0 37 0C25 0 16 7 16 17C16 40 74 36 74 70C74 90 59 102 38 102C22 102 12 90 6 101H5L3 66H4C9 90 22 100 39 100C54 100 63 92 63 81C63 55 6 62 6 26C6 10 19 -2 37 -2C52 -2 62 10 68 0Z"/><path transform="translate(81)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H43C72 0 82 13 82 27S72 55 43 55H28V88Q28 99 43 99V100ZM28 2V53H41C58 53 64 44 64 27S57 2 41 2Z"/><path transform="translate(167)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(248)" d="M88 0H89L90 34H89Q82 0 55 0C30 0 21 26 21 50S31 100 55 100Q82 100 91 64H92L90 101H89Q86 93 79 96Q66 102 54 102C25 102 2 80 2 50S27 -2 54 -2Q67 -2 79 4Q84 6 88 0Z"/><path transform="translate(346)" d="M0 0H40V1Q28 1 28 12V88Q28 99 40 99V100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(389)" d="M0 100V99Q10 99 17 82L54 -2H56L95 88Q100 99 109 99V100H65V99C80 99 79 94 75 85L67 66H26L18 85Q12 99 29 99V100ZM27 64H66L47 18Z"/><path transform="translate(495)" d="M0 0H42V1Q28 1 28 12V98H42Q71 98 78 67H79L75 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(619)" d="M0 0H28L64 77 97 0H119V1Q108 1 108 12V88Q108 99 120 99V100H79V99Q92 99 92 88V18L57 101H56L14 10V82Q14 99 30 99V100H0V99Q12 99 12 82V10Q9 1 0 1Z"/><path transform="translate(739)" d="M54 -2A52 52 0 1 1 53.99 -2ZM54 0C32 0 21 22 21 50S32 100 54 100S87 78 87 50S76 0 54 0Z"/><path transform="translate(850)" d="M0 0H28L64 77 97 0H119V1Q108 1 108 12V88Q108 99 120 99V100H79V99Q92 99 92 88V18L57 101H56L14 10V82Q14 99 30 99V100H0V99Q12 99 12 82V10Q9 1 0 1Z"/><path transform="translate(970)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(1051)" d="M0 0H28L90 76V17Q90 1 74 1V0H105V1Q92 1 92 17V102H90L15 9V83Q15 99 30 99V100H0V99Q13 99 13 83V9Q7 1 0 1Z"/><path transform="translate(1159)" d="M3 0H88L90 30H89Q86 2 63 2H54V88Q54 99 68 99V100H23V99Q37 99 37 88V2H28Q5 2 2 30H1Z"/><path transform="translate(1253)" d="M68 0H69L70 31H69C65 10 53 0 37 0C25 0 16 7 16 17C16 40 74 36 74 70C74 90 59 102 38 102C22 102 12 90 6 101H5L3 66H4C9 90 22 100 39 100C54 100 63 92 63 81C63 55 6 62 6 26C6 10 19 -2 37 -2C52 -2 62 10 68 0Z"/><path transform="translate(1334)" d="M13 84A9 9 0 1 1 12.99 84Z"/></g></svg><svg class="tallType" aria-hidden="true" viewBox="0 -3 1034 422"><g transform="translate(51 0)"><path transform="translate(0)" d="M0 0H41V1C31 1 29 4 32 13L60 84 73 49 59 12Q55 1 46 1V0H87V1C76 1 74 4 77 12L104 84 130 14C133 5 131 1 119 1V0H145V1Q136 1 132 14L99 102H97L74 52 55 102H53L17 13Q12 1 0 1Z"/><path transform="translate(143)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(266)" d="M88 0H89L90 34H89Q82 0 55 0C30 0 21 26 21 50S31 100 55 100Q82 100 91 64H92L90 101H89Q86 93 79 96Q66 102 54 102C25 102 2 80 2 50S27 -2 54 -2Q67 -2 79 4Q84 6 88 0Z"/><path transform="translate(364)" d="M0 100V99Q10 99 17 82L54 -2H56L95 88Q100 99 109 99V100H65V99C80 99 79 94 75 85L67 66H26L18 85Q12 99 29 99V100ZM27 64H66L47 18Z"/><path transform="translate(470)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H43C72 0 82 13 82 27S72 55 43 55H28V88Q28 99 43 99V100ZM28 2V53H41C58 53 64 44 64 27S57 2 41 2Z"/><path transform="translate(556)" d="M3 0H88L90 30H89Q86 2 63 2H54V88Q54 99 68 99V100H23V99Q37 99 37 88V2H28Q5 2 2 30H1Z"/><path transform="translate(650)" d="M0 0H41V1Q28 1 28 12V64Q28 97 55 97Q87 97 87 62V17Q87 1 72 1V0H102V1Q89 1 89 17V62Q89 102 51 102Q11 102 11 66V12Q11 1 0 1Z"/><path transform="translate(753)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H45C70 0 81 10 81 25Q81 46 52 50L83 89Q91 99 99 99V100H73L35 51H28V88Q28 99 41 99V100ZM28 2V49H40Q63 49 63 25Q63 2 41 2Z"/><path transform="translate(851)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/></g><g transform="translate(0 158)"><path transform="translate(0)" d="M-1 0H44V1Q28 1 35 14L57 52 80 14Q87 1 72 1V0H101V1Q92 1 83 13L57 56V88Q57 99 71 99V100H27V99Q41 99 41 88V59L13 12Q8 1 -1 1Z"/><path transform="translate(103)" d="M54 -2A52 52 0 1 1 53.99 -2ZM54 0C32 0 21 22 21 50S32 100 54 100S87 78 87 50S76 0 54 0Z"/><path transform="translate(214)" d="M0 0H41V1Q28 1 28 12V64Q28 97 55 97Q87 97 87 62V17Q87 1 72 1V0H102V1Q89 1 89 17V62Q89 102 51 102Q11 102 11 66V12Q11 1 0 1Z"/><path transform="translate(317)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H45C70 0 81 10 81 25Q81 46 52 50L83 89Q91 99 99 99V100H73L35 51H28V88Q28 99 41 99V100ZM28 2V49H40Q63 49 63 25Q63 2 41 2Z"/><path transform="translate(457)" d="M68 0H69L70 31H69C65 10 53 0 37 0C25 0 16 7 16 17C16 40 74 36 74 70C74 90 59 102 38 102C22 102 12 90 6 101H5L3 66H4C9 90 22 100 39 100C54 100 63 92 63 81C63 55 6 62 6 26C6 10 19 -2 37 -2C52 -2 62 10 68 0Z"/><path transform="translate(538)" d="M0 100V99Q12 99 12 88V12Q12 1 0 1V0H43C72 0 82 13 82 27S72 55 43 55H28V88Q28 99 43 99V100ZM28 2V53H41C58 53 64 44 64 27S57 2 41 2Z"/><path transform="translate(624)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(705)" d="M88 0H89L90 34H89Q82 0 55 0C30 0 21 26 21 50S31 100 55 100Q82 100 91 64H92L90 101H89Q86 93 79 96Q66 102 54 102C25 102 2 80 2 50S27 -2 54 -2Q67 -2 79 4Q84 6 88 0Z"/><path transform="translate(803)" d="M0 0H40V1Q28 1 28 12V88Q28 99 40 99V100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(846)" d="M0 100V99Q10 99 17 82L54 -2H56L95 88Q100 99 109 99V100H65V99C80 99 79 94 75 85L67 66H26L18 85Q12 99 29 99V100ZM27 64H66L47 18Z"/><path transform="translate(952)" d="M0 0H42V1Q28 1 28 12V98H42Q71 98 78 67H79L75 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/></g><g transform="translate(144.5 316)"><path transform="translate(0)" d="M0 0H28L64 77 97 0H119V1Q108 1 108 12V88Q108 99 120 99V100H79V99Q92 99 92 88V18L57 101H56L14 10V82Q14 99 30 99V100H0V99Q12 99 12 82V10Q9 1 0 1Z"/><path transform="translate(120)" d="M54 -2A52 52 0 1 1 53.99 -2ZM54 0C32 0 21 22 21 50S32 100 54 100S87 78 87 50S76 0 54 0Z"/><path transform="translate(231)" d="M0 0H28L64 77 97 0H119V1Q108 1 108 12V88Q108 99 120 99V100H79V99Q92 99 92 88V18L57 101H56L14 10V82Q14 99 30 99V100H0V99Q12 99 12 82V10Q9 1 0 1Z"/><path transform="translate(351)" d="M0 0H72L73 25H72Q69 2 49 2H28V47H46Q60 47 61 29H62V68H61Q60 49 46 49H28V98H47Q71 98 76 72H77L74 100H0V99Q12 99 12 88V12Q12 1 0 1Z"/><path transform="translate(432)" d="M0 0H28L90 76V17Q90 1 74 1V0H105V1Q92 1 92 17V102H90L15 9V83Q15 99 30 99V100H0V99Q13 99 13 83V9Q7 1 0 1Z"/><path transform="translate(540)" d="M3 0H88L90 30H89Q86 2 63 2H54V88Q54 99 68 99V100H23V99Q37 99 37 88V2H28Q5 2 2 30H1Z"/><path transform="translate(634)" d="M68 0H69L70 31H69C65 10 53 0 37 0C25 0 16 7 16 17C16 40 74 36 74 70C74 90 59 102 38 102C22 102 12 90 6 101H5L3 66H4C9 90 22 100 39 100C54 100 63 92 63 81C63 55 6 62 6 26C6 10 19 -2 37 -2C52 -2 62 10 68 0Z"/><path transform="translate(715)" d="M13 84A9 9 0 1 1 12.99 84Z"/></g></svg></h2>
 <div class="rig" aria-hidden="true">
  <div class="slr">
@@ -102,24 +122,78 @@
 </div>
 <div class="glint"></div>
 <button type="button" class="play-camera" hidden><span aria-hidden="true">▶</span> <span class="play-label">Play camera zoom</span></button>
-<a href="#featured" class="jump">Skip to photographs</a>
-<div class="navigation">
-<button class="dial" aria-label="Open menu" aria-controls="quickmenu" aria-expanded="false"><span></span><span></span></button>
-<div id="quickmenu" hidden>
-<a href="#featured">Featured photographs</a><button data-grid>Portfolio</button><a href="#services">Services</a><a href="#studio">Studio</a><button data-book>Book a shoot</button>
+<a href="#work" class="jump">Skip to work</a>
 </div>
-</div>
-</div>
+</section>
+<section id="work" aria-labelledby="work-title">
+  <div class="album" aria-hidden="true">
+    <div class="snapshot album-wedding">
+      <img src="photos/wedding.jpg" alt="" loading="lazy">
+      <svg class="ink-heart" viewBox="0 0 94 78"><path d="M47 72C43 56 -1 32 7 13 Q18 -8 44 29 C68 -9 100 5 83 36 Q72 55 44 70 C24 52 2 24 11 13 Q21 2 43 33 C60 9 89 -3 86 21"/></svg>
+    </div>
+    <div class="snapshot album-baby">
+      <img src="photos/cradle.jpg" alt="" loading="lazy">
+      <svg class="ink-rays" viewBox="0 0 72 66"><path d="M63 29 57 6 M42 40 12 20 M33 58 6 56"/></svg>
+    </div>
+    <div class="snapshot album-party"><img src="photos/birthday.jpg" alt="" loading="lazy"></div>
+    <div class="snapshot album-sunset"><img src="photos/evening.jpg" alt="" loading="lazy"></div>
+  </div>
+  <h2 id="work-title">WORK<svg aria-hidden="true" viewBox="0 0 168 74"><path d="M124 9 C71 -2 1 22 5 49 C10 83 169 65 162 27 C157 -2 52 5 18 30"/></svg></h2>
+  <div class="work-list">
+    <button class="work-row" type="button" aria-haspopup="dialog" data-work="weddings" data-set="0" aria-label="Wedding and reception photography">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Weddings &amp;</span> <span>Receptions</span></span></span></span>
+    </button>
+    <button class="work-row" type="button" aria-haspopup="dialog" data-work="candid" data-set="4" aria-label="Candid photography">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Candid</span> <span>Photography</span></span></span></span>
+    </button>
+    <button class="work-row" type="button" aria-haspopup="dialog" data-work="maternity" data-set="1" aria-label="Baby showers and maternity">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Baby Showers</span> <span>&amp; Maternity</span></span></span></span>
+    </button>
+    <button class="work-row" type="button" aria-haspopup="dialog" data-work="birthdays" data-set="3" aria-label="Birthdays">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Birthdays</span></span></span></span>
+    </button>
+    <button class="work-row" type="button" aria-haspopup="dialog" data-work="cradle" data-set="2" aria-label="Cradle ceremonies">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Cradle</span> <span>Ceremonies</span></span></span></span>
+    </button>
+    <button class="work-row" type="button" aria-haspopup="dialog" data-work="family" data-set="5" aria-label="Family portraits">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Family</span> <span>Portraits</span></span></span></span>
+    </button>
+    <a class="work-row work-reels" href="https://www.instagram.com/inaflashphotostudio/reels/" target="_blank" rel="noopener" data-work="reels" aria-label="Instagram Reels and short-form event content">
+      <span class="work-type"><span class="work-mask"><span class="work-name"><span>Instagram</span> <span>Reels</span></span></span></span>
+    </a>
+  </div>
+</section>
+<section id="studio" aria-labelledby="studio-title">
+ <div class="about-scene" aria-hidden="true">
+  <video class="about-film" muted loop playsinline preload="none" poster="about-studio.jpg" width="1280" height="720" disablepictureinpicture>
+   <source src="about-studio.mp4" type="video/mp4">
+  </video>
+ </div>
+ <div class="about-heading">
+  <div class="about-label"><svg aria-hidden="true"><use href="#star"/></svg> About us <span></span> Hyderabad, India</div>
+  <h2 id="studio-title">In a Flash<br><em>Photo Studio</em></h2>
+ </div>
+ <div class="about-story">
+  <p>We guide you through the family portrait, then keep the camera ready for the laughter, hugs and little glances that follow.</p>
+  <p>From weddings and receptions to maternity shoots, baby showers, cradle ceremonies and birthdays, we capture your celebrations in candid photos and short Instagram Reels. We deliver your high-definition photos quickly so you can share the day with family who couldn't be there.</p>
+  <div class="about-links">
+   <button type="button" data-book>Check your date <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   <a href="https://www.instagram.com/inaflashphotostudio/reels/" target="_blank" rel="noopener" aria-label="Watch our Instagram Reels (opens in a new tab)">Instagram Reels <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </div>
+ <button class="about-toggle" hidden type="button" aria-label="Play background video">
+  <svg class="about-progress" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" pathLength="100"/></svg>
+  <svg class="about-symbol" viewBox="0 0 24 24" aria-hidden="true"><path class="about-play" d="M7 4 20 12 7 20Z"/><path class="about-pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+ </button>
 </section>
 <section id="featured" aria-label="Featured photographs" class="hero">
 <header>
-<a class="brand" href="#home" aria-label="In a Flash home"><svg><use href="#camera"/></svg><span>Hyderabad, India</span></a>
-<nav><button data-grid>Portfolio</button><a href="#services">Services</a><a href="#studio">Studio</a></nav>
-<div class="right"><button class="cta" data-book><svg><use href="#wa"/></svg>Book a shoot</button>
-<button class="menu" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button></div>
+<span class="studio-location">Hyderabad, India</span>
+<a class="studio-logo" href="#home" aria-label="In a Flash Photo Studio home"></a>
+<div class="right"><button class="cta" data-book><svg><use href="#wa"/></svg>Book a shoot</button></div>
 </header>
 <div class="masthead">
-<h2>In a Flash<svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></h1>
+<h2>In a Flash<svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></h2>
 <div class="sub">Photo Studio</div>
 </div>
 <div class="stage" role="group" aria-roledescription="carousel" aria-label="Featured photography"></div>
@@ -134,14 +208,6 @@
 <div class="sectionHead"><h2>Services</h2><svg><use href="#star"/></svg></div>
 <div class="offer"><div class="servicePhoto"><img src="photos/portrait.jpg" alt="A smiling groom with the bride walking behind him" loading="lazy"></div>
 <div class="list"></div></div>
-</section>
-<section id="studio">
-<div class="intro"><div class="sub">The studio</div>
-<h2>Preserving memories,<br>one flash at a time.</h2>
-<p>We’re In a Flash Photo Studio, based in Hyderabad. We photograph the people who make a celebration yours, from the first look between a bride and groom to three generations gathered around a cradle.</p>
-<p>We deliver high-definition photographs with a quick turnaround. Tell us your date and venue for a quote and a delivery timeline.</p>
-<button class="cta" data-book><svg><use href="#wa"/></svg>Check availability</button></div>
-<figure><img src="photos/details.jpg" loading="lazy" alt="A bride’s mehndi and monogrammed cuff"><img src="photos/glance.jpg" loading="lazy" alt="Black and white portrait of a bride getting ready"></figure>
 </section>
 </main>
 <footer><a href="#home" class="brand"><svg><use href="#camera"/></svg>In a Flash Photo Studio</a><a href="https://www.instagram.com/inaflashphotostudio/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/919418784444" target="_blank" rel="noopener">+91 94187 84444</a><a href="#home">Back to top</a></footer>

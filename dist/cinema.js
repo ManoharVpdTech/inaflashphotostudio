@@ -1,6 +1,7 @@
 (() => {
  'use strict';
  const el = name => document.querySelector(name);
+ const studioLogo=el('.cinema .studio-logo');
  const journey=el('.journey'), screen=el('.cinema'), heading=el('.promise'), rig=el('.rig'), slr=el('.slr');
  const camera=el('.bodyplate'), barrel=el('.barrel'), rim=el('.rim');
  const photo=el('.memory'), glass=el('.glass'), flash=el('.glint'), bg=el('.night');
@@ -12,18 +13,6 @@
  const play=el('.play-camera'),label=el('.play-label');
  if(new URLSearchParams(location.search).get('motion')==='full')journey.classList.add('zoom-enabled');
  const reduced=()=>motion.matches&&!journey.classList.contains('zoom-enabled');
- const dial=el('.dial'), panel=el('#quickmenu');
- function setMenu(show){
-   panel.hidden=!show;
-   dial.setAttribute('aria-expanded',String(show));
-   dial.setAttribute('aria-label',show?'Close menu':'Open menu');
- }
- dial.addEventListener('click',()=>setMenu(panel.hidden));
- document.addEventListener('click',e=>{if(!dial.contains(e.target))setMenu(false)});
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&!panel.hidden){setMenu(false);dial.focus()}
- });
- document.addEventListener('focusin',e=>{if(!e.target.closest('.navigation'))setMenu(false)});
  // Local camera coordinates are in millimetre-like drawing units, centred on the optical axis.
  rim.style.backgroundImage='url("'+camera.src+'")';
  // Cache the shading and the ridged finish once, then project this half-cylinder
@@ -132,6 +121,8 @@
    barrel.style.transform='translate3d('+(-164*(1-angle))+'px,'+(18*(1-angle))+'px,0)';
    barrel.style.visibility=angle<.025?'hidden':'visible';
    if(!reduced()) heading.style.opacity=1-fade;
+   studioLogo.style.opacity=heading.style.opacity;
+   studioLogo.style.visibility=heading.style.opacity==='0'?'hidden':'visible';
    heading.style.transform='translate(-50%,'+(-50-55*fade)+'%) scale('+(1-.07*fade)+')';
    bg.style.transform='scale('+(1+.09*approach)+')';
    const clarity=smooth(.05,.57,p), exit=smooth(.57,.86,p);
@@ -155,7 +146,6 @@
    rig.style.visibility=p>=.96?'hidden':'visible';
    flash.style.opacity=(p>.67&&p<.87) ? .195*Math.exp(-Math.pow((p-.765)/.037,2)) : 0;
    dust.canvas.style.opacity=1-smooth(.18,.63,p);
-   if(!panel.hidden)setMenu(false);
  }
  // Keep the browser in charge of scrolling. Only the camera follows with a
  // short, frame-rate-independent lag that shrinks for fast swipes and jumps.
@@ -216,6 +206,7 @@
  function refresh(){measure();sample();schedule()}
  play.hidden=false;
  play.addEventListener('click',playZoom);
+ el('.menu-toggle').addEventListener('click',()=>{if(playback)stop()});
  for(const event of ['wheel','touchmove','keydown']){
    window.addEventListener(event,e=>{
      if(e.target===play && (e.key==='Enter'||e.key===' '))return;
@@ -232,10 +223,7 @@
  function preferenceChanged(){stop();journey.classList.remove('zoom-enabled');refresh()}
  if(motion.addEventListener)motion.addEventListener('change',preferenceChanged);
  else motion.addListener(preferenceChanged);
- document.addEventListener('scroll',()=>{
-   if(!panel.hidden)setMenu(false);
-   schedule();
- },{passive:true,capture:true});
+ document.addEventListener('scroll',schedule,{passive:true,capture:true});
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',refresh);

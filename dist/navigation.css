@@ -1,0 +1,217 @@
+:root {
+  --strip: clamp(48px, 3.8vw, 80px);
+  --rail-width: calc(5 * var(--strip));
+  --menu-size: clamp(48px, 3.8vw, 60px);
+  --menu-left: max(env(safe-area-inset-left), clamp(16px, 1.5vw, 32px));
+  --menu-top: max(env(safe-area-inset-top), clamp(16px, 2.65svh, 32px));
+}
+.menu-toggle, .menu-close {
+  position: fixed;
+  z-index: 20;
+  top: var(--menu-top);
+  left: var(--menu-left);
+  width: var(--menu-size);
+  height: var(--menu-size);
+  border-radius: 50%;
+  background: #faf8f1f2;
+  color: var(--ink);
+  box-shadow: 0 2px 14px #041f1520, inset 0 0 0 1px #1e42351f;
+  transition: background .25s, transform .35s var(--ease);
+}
+.menu-toggle {flex-direction: column; gap: 5px}
+.menu-toggle span {width: 44%; height: 2px; border-radius: 2px; background: currentColor}
+.menu-close svg {width: 55%; height: 55%; stroke-width: 1.8}
+.menu-toggle:hover, .menu-close:hover {background: var(--paper); transform: scale(1.06)}
+.menu-toggle[aria-expanded=true] {opacity: 0}
+.studio-location {font-size: .9rem; margin-left: calc(var(--menu-left) + var(--menu-size) + 18px - var(--side))}
+/* Use the completed mark from the intro, centred independently of the side controls. */
+.studio-logo {
+  position: absolute;
+  top: var(--menu-top);
+  left: 50%;
+  translate: -50% 0;
+  width: clamp(60px, 12.5svh, 108px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f6f2eb url("studio-logo.png") 49.1% 47.5% / 227.5% auto no-repeat;
+  box-shadow: 0 2px 16px #03170d26, inset 0 0 0 1px #45362112;
+  transition: scale .3s var(--ease);
+}
+.studio-logo:hover {scale: 1.04}
+.cinema .studio-logo {z-index: 5}
+header .studio-logo {
+  top: 50%;
+  translate: -50% -50%;
+  width: clamp(66px, 9.5svh, 94px);
+}
+#site-menu .studio-logo {display: none}
+.jump:focus {left: calc(var(--menu-left) + var(--menu-size) + 12px)}
+
+/* The five strips share the full screen on phones. */
+#site-menu {
+  --frame: 20vw;
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: var(--rail-width);
+  height: 100%;
+  background: transparent;
+  color: #fffdf7;
+  overflow: hidden;
+  animation: none;
+}
+#site-menu::backdrop {background: #02100b52; backdrop-filter: none}
+#site-menu nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  height: 100%;
+}
+#site-menu nav > * {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: flex-end;
+  padding-bottom: max(4svh, env(safe-area-inset-bottom));
+  background: #121312;
+  transition: transform .46s var(--ease) var(--delay, 0ms);
+}
+#site-menu nav > :nth-child(1) {--photo: url("photos/flowers.jpg")}
+#site-menu nav > :nth-child(2) {
+  --photo: url("photos/wedding.jpg");
+  --focus: calc(36% + var(--frame) * .14);
+  --delay: 40ms;
+}
+#site-menu nav > :nth-child(3) {
+  --photo: url("photos/birthday.jpg");
+  --focus: calc(53% - var(--frame) * .03);
+  --delay: 80ms;
+}
+#site-menu nav > :nth-child(4) {
+  /* Keep the printed border of the monochrome portrait outside the crop. */
+  --photo: url("photos/glance.jpg");
+  --focus: calc(45.2% + var(--frame) * .048);
+  --focus-y: 50%;
+  --size: auto max(141%, calc(var(--frame) * 2.1));
+  --delay: 120ms;
+}
+#site-menu nav > :nth-child(5) {
+  --photo: url("lens/scene.jpg");
+  --focus: calc(51.7% - var(--frame) * .017);
+  --delay: 160ms;
+}
+/* Each picture stays the same width as its fully opened panel. */
+#site-menu nav > *::before, #site-menu nav > *::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+#site-menu nav > *::before {
+  left: 50%;
+  top: 0;
+  width: var(--frame);
+  height: 72%;
+  background: var(--photo) var(--focus,50%) var(--focus-y,40%) / var(--size,cover) no-repeat;
+  transform-origin: center top;
+  transform: translateX(-50%);
+  filter: saturate(.6);
+  transition: transform .7s var(--ease), filter .4s;
+}
+#site-menu nav > *::after {
+  inset: 0;
+  background: linear-gradient(#08090830, transparent 23%, #12131224 35%, #121312cc 60%, #121312 72%);
+  box-shadow: inset -1px 0 #fff3;
+  transition: opacity .5s;
+}
+#site-menu nav span {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font: 700 min(calc(var(--strip) * .69), 8svh)/1 Arial, Helvetica, sans-serif;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px #0005;
+  transition: opacity .25s, translate .4s var(--ease);
+}
+#site-menu b {font: 500 .52em/1 Arial,sans-serif; letter-spacing: .02em}
+#site-menu:not(.switching) nav > :is(:hover,:focus-visible)::before {
+  filter: saturate(1.08);
+  transform: translateX(-50%) scale(1.06);
+}
+#site-menu nav > :is(:hover,:focus-visible) span {translate: 0 -1.6svh}
+#site-menu nav > :focus-visible {outline: 3px solid currentColor; outline-offset: -5px}
+
+#site-menu.switching {
+  width: 100%;
+  transition: none;
+  cursor: wait;
+}
+#site-menu.switching nav {
+  contain: strict;
+  pointer-events: none;
+}
+#site-menu.switching nav > * {
+  transform: none;
+  transition: none;
+  outline: none;
+}
+#site-menu.switching nav > *::before {transform: translateX(-50%) scale(1.4); filter: saturate(.85)}
+#site-menu.switching nav > *::after {opacity: .15}
+#site-menu.switching nav > * span, #site-menu.switching .menu-close, #site-menu.switching .studio-logo {
+  opacity: 0;
+  transition: opacity .14s ease;
+  pointer-events: none;
+}
+#site-menu.revealing::backdrop {
+  background: transparent;
+  transition: background .32s ease;
+}
+#site-menu.switching:not([open]) {display: none}
+#site-menu.switching:not([open])::backdrop {transition: none}
+
+@media (max-width: 760px) {
+  :root {
+    --strip: 20vw;
+    --menu-size: 46px;
+    --menu-top: max(env(safe-area-inset-top), 16px);
+    --menu-left: max(env(safe-area-inset-left), clamp(12px, 10vw - 23px, 26px));
+  }
+  #site-menu {--frame: 23vw}
+  .studio-location {display: none}
+  header .right {margin-left: auto}
+  header .studio-logo {width: 62px}
+  .cinema .studio-logo {width: clamp(56px, 10.5svh, 86px)}
+  #site-menu .studio-logo {display: inline-flex; z-index: 2; width: clamp(46px, 8svh, 66px)}
+  .services, #studio {padding-top: calc(var(--menu-top) + var(--menu-size) + 20px)}
+  #site-menu nav span {font-size: min(14vw, 8svh)}
+}
+@media (max-width: 440px) {
+  header .right .cta {padding: 0 12px; font-size: .81rem; gap: .4rem}
+}
+@media (max-width: 389px) {
+  header .right .cta svg {display: none}
+}
+@media (max-width: 340px) {
+  header .right .cta {padding: 0 9px}
+  header .studio-logo {width: 56px}
+}
+@media (max-height: 450px) {
+  :root {--menu-top: 8px; --menu-size: 44px}
+  .cinema .studio-logo {width: clamp(44px, 13svh, 56px)}
+  #site-menu nav span {font-size: min(14vw, 7svh)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  #site-menu, #site-menu::backdrop {
+    transition: opacity .24s, overlay .24s allow-discrete, display .24s allow-discrete;
+  }
+  #site-menu:not([open]), #site-menu:not([open])::backdrop {opacity: 0; pointer-events: none}
+  #site-menu:not([open]) nav > * {transform: translateY(-12%); transition: transform .24s ease-in}
+  @starting-style {
+    #site-menu[open]::backdrop {opacity: 0}
+    #site-menu[open] nav > * {transform: translateY(-100%)}
+  }
+}

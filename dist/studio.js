@@ -28,7 +28,7 @@ const data={
  pink:[0,'Three candid moments from the wedding'],
  blue:[2,'A mother in royal blue at the ceremony']
 };
-const stage=$('.stage'), gallery=$('#gallery'), viewer=$('#viewer'), book=$('#booking'), menu=$('.menu');
+const stage=$('.stage'), gallery=$('#gallery'), viewer=$('#viewer'), book=$('#booking'), menu=$('#site-menu'), toggle=$('.menu-toggle');
 const featured=Object.keys(data).slice(0,7);
 const src=id=>'photos/'+id+'.jpg';
 const label=id=>events[data[id][0]][0];
@@ -103,8 +103,13 @@ function swipe(el,action){
  el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
 }
 swipe(stage,d=>arrange(position+d));swipe($('.big'),d=>showAt(current+d));
+const collections=[
+ ...events.slice(0,4).map(([name],index)=>({name,ids:Object.keys(data).filter(id=>data[id][0]===index)})),
+ {name:'Candids',ids:['glance','pink','vows','birthday','bridal','garden']},
+ {name:'Family portraits',ids:['family','cradle','shower','moments','birthday']}
+];
 function filter(cat){
- gridList=Object.keys(data).filter(id=>cat===-1||data[id][0]===cat);
+ gridList=cat===-1?Object.keys(data):collections[cat].ids;
  all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cat+1));
  const tiles=$('.tiles');tiles.replaceChildren();
  gridList.forEach(id=>{
@@ -112,20 +117,81 @@ function filter(cat){
   const img=picture(id);img.loading='lazy';b.append(img);
  });
 }
-['All',...events.slice(0,4).map(entry=>entry[0])].forEach((name,i)=>button($('.filters'),name,()=>filter(i-1)));
-all('[data-grid]').forEach(b=>b.onclick=()=>{toggleMenu(false);filter(-1);gallery.showModal();gallery.scrollTop=0});
-all('dialog:not(#opening)').forEach(d=>{
+['All',...collections.map(entry=>entry.name)].forEach((name,i)=>button($('.filters'),name,()=>filter(i-1)));
+function openCollection(cat){
+ filter(cat);
+ gallery.showModal();
+ gallery.scrollTop=0;
+}
+all('[data-grid]').forEach(b=>b.onclick=()=>openCollection(-1));
+all('.work-row[data-set]').forEach(b=>b.onclick=()=>openCollection(Number(b.dataset.set)));
+all('dialog:not(#opening,#site-menu)').forEach(d=>{
  $('.dismiss',d).onclick=()=>d.close();
  d.addEventListener('click',e=>{if(e.target===d&&(!d.matches('#booking')||!d.matches(':hover')))d.close()});
 });
-function toggleMenu(open){
- menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
- $('nav').classList.toggle('open',open);
+function openMenu(){
+ menu.showModal();
+ toggle.setAttribute('aria-expanded','true');
 }
-menu.onclick=()=>toggleMenu(!$('nav').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('.menu'))toggleMenu(false)});
+toggle.addEventListener('click',openMenu);
+// Preview links bypass the intro and show the current menu.
+if(location.hash==='#home' && new URLSearchParams(location.search).has('menuPreview'))openMenu();
+const rail=$('nav',menu);
+let switching=false;
+menu.addEventListener('close',()=>{
+ toggle.setAttribute('aria-expanded','false');
+ menu.classList.remove('switching','revealing');
+ switching=false;
+});
+menu.addEventListener('cancel',e=>{if(switching)e.preventDefault()});
+$('.menu-close',menu).onclick=()=>{if(!switching)menu.close()};
+menu.addEventListener('click',e=>{
+ if(!switching && e.target===menu && e.clientX>=menu.getBoundingClientRect().right)menu.close();
+});
+
+// Animate one grid so the crops stay flush without distorting the photos.
+async function sweep(from,to,duration){
+ const motion=rail.animate([{width:from},{width:to}],
+  {duration,delay:145,easing:'cubic-bezier(.76,0,.2,1)',fill:'both'});
+ await motion.finished;
+ rail.style.width=to;
+ motion.cancel();
+}
+menu.addEventListener('click',async e=>{
+ const item=e.target.closest('a,nav button');
+ if(!item || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+ e.preventDefault();
+ if(switching)return;
+ switching=true;
+ const section=item.hash && document.querySelector(item.hash);
+ const animate=rail.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const startWidth=rail.getBoundingClientRect().width;
+ const mobile=startWidth>=window.innerWidth-1;
+ const full=mobile?'115vw':'100vw';
+ try{
+  if(animate){
+   menu.classList.add('switching');
+   await sweep(startWidth+'px',full,mobile?340:620);
+  }
+  if(section){
+   if(location.hash!==item.hash)history.pushState(null,'',item.hash);
+   section.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  if(animate){
+   menu.classList.add('revealing');
+   await sweep(full,'0px',580);
+  }
+ }finally{
+  menu.close();
+  rail.style.removeProperty('width');
+ }
+ if(section){
+  section.setAttribute('tabindex','-1');
+  section.focus({preventScroll:true});
+ }else enquire();
+});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')toggleMenu(false);
+ if(menu.open)return;
  const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
  if(!step)return;
  if(viewer.open)showAt(current+step);
